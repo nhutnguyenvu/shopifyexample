@@ -1,0 +1,51 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "faq-section",
+      "blocks": {
+        "faq_aMXTYC": {
+          "type": "faq",
+          "settings": {
+            "question": "Example question1",
+            "answer": "This is an example answer1"
+          }
+        },
+        "faq_VtA3Ei": {
+          "type": "faq",
+          "settings": {
+            "question": "Example question?",
+            "answer": "This is an example answer."
+          }
+        },
+        "faq_t4eKqw": {
+          "type": "faq",
+          "settings": {
+            "question": "Example question?",
+            "answer": "This is an example answer."
+          }
+        }
+      },
+      "block_order": [
+        "faq_aMXTYC",
+        "faq_VtA3Ei",
+        "faq_t4eKqw"
+      ],
+      "settings": {
+        "heading": "Frequently Asked Questions",
+        "intro_text": "Find answers to common questions below."
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}
