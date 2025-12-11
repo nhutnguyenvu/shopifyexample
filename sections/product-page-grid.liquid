@@ -1,0 +1,150 @@
+{% comment %}
+  Product Page Grid – always show All products
+{% endcomment %}
+
+<section id="product-page-grid" class="page-width section-product-page-grid">
+  {{ 'section-product-page-grid.css' | asset_url | stylesheet_tag }}
+  {% if section.settings.heading != blank %}
+    <h1>{{ section.settings.heading }}</h1>
+  {% endif %}
+
+  {%- comment -%}
+    1) Try the built-in All products collection (handle: "all")
+    2) If that fails, try a collection chosen in settings
+    3) If that fails, try the current page's collection
+  {%- endcomment -%}
+
+  {%- assign grid_collection = collections['all'] -%}
+
+  {%- if grid_collection == nil and section.settings.collection != blank -%}
+    {%- assign grid_collection = collections[section.settings.collection] -%}
+  {%- endif -%}
+
+  {%- if grid_collection == nil and collection -%}
+    {%- assign grid_collection = collection -%}
+  {%- endif -%}
+
+  {% if grid_collection %}
+    {% paginate grid_collection.products by section.settings.products_per_page %}
+      {% if grid_collection.products_count > 0 %}
+        <div class="product-grid">
+          {% for product in grid_collection.products %}
+            <article class="product-card">
+              <a href="{{ product.url }}">
+                {% if product.featured_image %}
+                  {{ product.featured_image
+                  | image_url: width: 400
+                  | image_tag: alt: product.title }}
+                {% endif %}
+                <h3>{{ product.title }}</h3>
+              </a>
+
+              <p class="price">
+                {{ product.price | money }}
+              </p>
+
+              {% if product.available %}
+                <form
+                        method="post"
+                        action="/cart/add"
+                        class="product-form"
+                        data-product-id="{{ product.id }}"
+                >
+                  <input
+                          type="hidden"
+                          name="id"
+                          value="{{ product.selected_or_first_available_variant.id }}"
+                  >
+                  <input type="hidden" name="quantity" value="1">
+                  <button
+                          type="submit"
+                          class="button button--primary js-add-to-cart"
+                  >
+                    {{ section.settings.add_to_cart_label }}
+                  </button>
+                </form>
+              {% else %}
+                <p>Sold out</p>
+              {% endif %}
+            </article>
+          {% endfor %}
+        </div>
+
+        {% if paginate.pages > 1 %}
+          <nav class="pagination">
+            {% if paginate.previous %}
+              <a href="{{ paginate.previous.url }}">Previous</a>
+            {% endif %}
+            <span>Page {{ paginate.current_page }} of {{ paginate.pages }}</span>
+            {% if paginate.next %}
+              <a href="{{ paginate.next.url }}">Next</a>
+            {% endif %}
+          </nav>
+        {% endif %}
+      {% else %}
+        <p>No products in this collection.</p>
+      {% endif %}
+    {% endpaginate %}
+  {% else %}
+    <p>No collection found.</p>
+  {% endif %}
+</section>
+
+
+
+
+{{ 'section-product-page-grid.js' | asset_url | script_tag }}
+
+{% schema %}
+{
+  "name": "Product Page Grid",
+  "class": "section-product-page-grid",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "All products"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Choose collection (optional)"
+    },
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "label": "Products per page",
+      "min": 4,
+      "max": 48,
+      "step": 4,
+      "default": 12
+    },
+    {
+      "type": "text",
+      "id": "add_to_cart_label",
+      "label": "Add to cart button label",
+      "default": "Add to cart"
+    },
+    {
+      "type": "text",
+      "id": "adding_label",
+      "label": "Adding state label",
+      "default": "Adding..."
+    },
+    {
+      "type": "text",
+      "id": "added_label",
+      "label": "Added state label",
+      "default": "Added!"
+    }
+  ],
+  "blocks": [],
+  "presets": [
+    {
+      "name": "Product page grid",
+      "category": "Products"
+    }
+  ]
+}
+{% endschema %}

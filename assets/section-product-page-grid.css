@@ -1,0 +1,28 @@
+#product-page-grid .product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 24px;
+}
+
+#product-page-grid .product-card {
+  border: 1px solid #eee;
+  padding: 12px;
+}
+
+#product-page-grid .product-card img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+#product-page-grid .price {
+  margin: 8px 0;
+  font-weight: 600;
+}
+
+#product-page-grid .button {
+  display: inline-block;
+  padding: 8px 16px;
+  border: none;
+  cursor: pointer;
+}
